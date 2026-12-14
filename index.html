@@ -111,9 +111,65 @@
   .primario:active{background:var(--verde2)}
   .primario:disabled{background:#9DB5A8}
   .secundario{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:1px solid var(--borde);border-radius:12px;background:#fff;color:var(--medio);font-size:15px;font-weight:600;text-decoration:none}
-  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-top:1px solid var(--borde2);padding:6px 8px max(10px,env(safe-area-inset-bottom))}
+  .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid var(--borde2);padding:6px 8px max(10px,env(safe-area-inset-bottom))}
   .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;padding:6px 0;border:0;background:transparent;color:var(--suave);font-size:12px;font-weight:500}
   .nav button[aria-current="page"]{color:var(--verde);font-weight:700}
+  .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .chips.scroll::-webkit-scrollbar{display:none}
+  .chips.scroll button{flex-shrink:0;white-space:nowrap}
+  .lista-precios{display:flex;flex-direction:column;gap:8px}
+  .pcard{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:#fff;border:1px solid var(--borde2);border-radius:14px}
+  .pcard-nom{font-size:15px;font-weight:600;line-height:1.25}
+  .pprecios{display:flex;gap:18px;flex-wrap:wrap}
+  .pprecio{display:flex;flex-direction:column;gap:1px}
+  .pprecio span{font-size:12px;color:var(--suave)}
+  .pprecio strong{font-family:var(--num);font-size:20px;font-weight:700}
+  .pcard-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .revisar{padding:12px 14px;background:#FBF1EF;border:1px solid #F0D3CE;border-radius:14px}
+  .revisar summary{min-height:32px;display:flex;align-items:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--malF)}
+  .rev-fila{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #F0D3CE;font-size:13px;line-height:1.3}
+  .rev-fila b{white-space:nowrap;color:var(--malF)}
+  .fecha-nav{display:flex;align-items:center;gap:6px}
+  .fecha-nav span{min-width:92px;text-align:center;font-size:14px;font-weight:600;color:var(--medio)}
+  .cuadre{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--verde);border-radius:16px;color:#fff}
+  .cuadre .lbl{font-size:14px;font-weight:600;color:#D7EBDF}
+  .cuadre .big{font-family:var(--num);font-size:38px;font-weight:700;line-height:1}
+  .cuadre .filas{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #3C8A62;font-size:14px}
+  .cuadre .fila{display:flex;justify-content:space-between;gap:10px}
+  .cuadre .fila span{color:#D7EBDF}
+  .cuadre .fila b{font-weight:600}
+  .cuadre .pie-nota{font-size:12px;color:#D7EBDF;line-height:1.35}
+  .tarjeta{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:#fff;border:1px solid var(--borde2);border-radius:14px}
+  .tarjeta-fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .tarjeta-fila strong{font-family:var(--num);font-size:20px;font-weight:700;white-space:nowrap}
+  .contado{width:100%;height:48px;padding:0 12px;border:1px solid var(--borde);border-radius:10px;background:#FAFAF7;font-family:var(--num);font-size:22px;font-weight:600}
+  .contado:focus{outline:none;border-color:var(--verde);background:#fff}
+  .conteo{font-size:14px;font-weight:700;line-height:1.35}
+  .conteo.ok{color:var(--okF)}
+  .conteo.poco{color:var(--pocoF)}
+  .conteo.mal{color:var(--malF)}
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tile{display:flex;flex-direction:column;gap:2px;padding:12px;background:#fff;border:1px solid var(--borde2);border-radius:12px}
+  .tile span{font-size:12px;color:var(--suave)}
+  .tile strong{font-family:var(--num);font-size:19px;font-weight:700}
+  .mov-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .mov-lista li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #EEECE5;font-size:14px;line-height:1.35}
+  .mov-lista li:first-child{border-top:0}
+  .mov-lista b{font-family:var(--num);white-space:nowrap}
+  .primario.oscuro{background:var(--tinta)}
+  .primario.oscuro:active{background:#000}
+  .vd-card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:#fff;border:1px solid var(--borde2);border-radius:14px}
+  .vd-card.anulada{background:#FAF9F6}
+  .vd-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .vd-top b{font-size:14px;font-weight:600}
+  .vd-top strong{font-family:var(--num);font-size:17px;font-weight:700;white-space:nowrap}
+  .vd-top s{font-family:var(--num);font-size:15px;color:var(--suave)}
+  .vd-sub{font-size:13px;color:var(--suave)}
+  .vd-lineas{margin:0;padding:0;list-style:none;font-size:14px;color:var(--medio);line-height:1.45}
+  .vd-anul{font-size:13px;font-weight:600;color:var(--malF);line-height:1.35}
+  .vd-btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+  .btn-peligro{height:38px;padding:0 12px;border:1px solid var(--malF);border-radius:9px;background:#fff;color:var(--malF);font-size:13px;font-weight:700}
+  .panel-top .fecha-nav span{min-width:86px}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chips button{height:36px;padding:0 12px;border:1px solid var(--borde);border-radius:18px;background:#fff;color:var(--medio);font-size:13px;font-weight:500}
   .chips button[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:#fff;font-weight:600}
@@ -176,9 +232,13 @@
         <h1>Nueva venta</h1>
         <span id="fecha" class="suave"></span>
       </div>
-      <div class="vende" id="vende" hidden>Vende: <b id="vendeNom"></b> · <button type="button" class="link" id="btnCambiar">Cambiar</button></div>
+      <div class="vende" id="vende" hidden>Vende: <b id="vendeNom"></b> · <button type="button" class="link" id="btnCambiar">Cambiar</button> · <button type="button" class="link" id="btnVentasDia">Ventas de hoy</button></div>
 
       <div id="avisoV" class="aviso" aria-live="polite"></div>
+      <div id="avisoCorrige" class="av poco" hidden>
+        <span id="avisoCorrigeTxt"></span>
+        <span class="av-btns"><button type="button" class="mini" id="btnDescartar">Descartar</button></span>
+      </div>
 
       <section class="campo">
         <span class="etq" id="etqCliente">Cliente</span>
@@ -239,6 +299,62 @@
       <div id="listaCart" class="lista-cart"></div>
       <p class="suave">Toque un cliente para ver todo lo que ha llevado fiado y cada abono, con fecha.</p>
     </section>
+
+    <!-- ===================== PRECIOS ===================== -->
+    <section id="vistaPrecios" class="vista" hidden>
+      <div class="top">
+        <h1>Precios</h1>
+        <span id="precioCuenta" class="suave"></span>
+      </div>
+
+      <div id="avisoP" class="aviso" aria-live="polite"></div>
+
+      <div class="caja buscar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B645E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="buscarPrecio" class="sr">Buscar producto</label>
+        <input id="buscarPrecio" type="search" autocomplete="off" placeholder="Buscar producto">
+      </div>
+
+      <div id="chipsCat" class="chips scroll" role="group" aria-label="Categoría"></div>
+      <div id="listaPrecios" class="lista-precios"></div>
+
+      <details id="revisar" class="revisar" hidden>
+        <summary id="revisarTit"></summary>
+        <div id="revisarLista"></div>
+      </details>
+    </section>
+
+    <!-- ===================== CAJA ===================== -->
+    <section id="vistaCaja" class="vista" hidden>
+      <div class="top">
+        <h1>Caja</h1>
+        <div class="fecha-nav">
+          <button type="button" class="ico" id="cajaAntes" aria-label="Día anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span id="cajaFecha" aria-live="polite"></span>
+          <button type="button" class="ico" id="cajaDespues" aria-label="Día siguiente">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="avisoK" class="aviso" aria-live="polite"></div>
+
+      <div id="cajaCuadre"></div>
+
+      <div class="tarjeta">
+        <label for="contado" class="etq">Efectivo que contó en el cajón</label>
+        <input id="contado" class="contado" inputmode="numeric" autocomplete="off" placeholder="$ 0">
+        <p id="contadoRes" class="conteo" aria-live="polite" hidden></p>
+      </div>
+
+      <div id="cajaResto" class="vista"></div>
+
+      <button type="button" id="btnSalida" class="secundario">Registrar salida de plata del cajón</button>
+      <p id="cierreError" class="error" role="alert" hidden></p>
+      <button type="button" id="btnCerrar" class="primario oscuro">Cerrar caja</button>
+    </section>
   </main>
 
   <footer class="pie" id="pieVender">
@@ -254,9 +370,17 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
       Vender
     </button>
+    <button type="button" data-vista="precios">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>
+      Precios
+    </button>
     <button type="button" data-vista="cartera">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>
       Cartera
+    </button>
+    <button type="button" data-vista="caja">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/></svg>
+      Caja
     </button>
   </nav>
 </div>
@@ -276,6 +400,51 @@
     </div>
     <div id="pickerLista" class="picker-lista"></div>
   </div>
+</div>
+
+<!-- Ventas de un día -->
+<div id="panelVentas" class="panel" hidden>
+  <div class="panel-top" role="dialog" aria-modal="true" aria-labelledby="vdTit">
+    <button type="button" id="vdVolver" class="ico" aria-label="Volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <h2 id="vdTit">Ventas</h2>
+    <div class="fecha-nav">
+      <button type="button" class="ico" id="vdAntes" aria-label="Día anterior">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span id="vdFecha" aria-live="polite"></span>
+      <button type="button" class="ico" id="vdDespues" aria-label="Día siguiente">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="vdCuerpo" class="panel-cuerpo"></div>
+</div>
+
+<!-- Anular una venta -->
+<div id="hojaAnular" class="picker" hidden>
+  <form id="formAnular" class="picker-caja" role="dialog" aria-modal="true" aria-labelledby="anTit" novalidate>
+    <div class="picker-top">
+      <h2 id="anTit">Anular venta</h2>
+      <button type="button" id="anCerrar" class="ico" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="tarjeta"><ul id="anLineas" class="mov-lista"></ul></div>
+    <p id="anNota" class="suave"></p>
+    <span class="etq" id="anMotivoEtq">¿Por qué se anula?</span>
+    <div class="chips" id="anChips" role="group" aria-labelledby="anMotivoEtq">
+      <button type="button" aria-pressed="false">Se equivocó de producto</button>
+      <button type="button" aria-pressed="false">Se equivocó de cantidad o precio</button>
+      <button type="button" aria-pressed="false">El cliente devolvió</button>
+      <button type="button" aria-pressed="false">Venta repetida</button>
+    </div>
+    <label for="anMotivo" class="sr">Motivo</label>
+    <input id="anMotivo" class="txt" maxlength="150" autocomplete="off" placeholder="O escriba el motivo">
+    <p id="anError" class="error" role="alert" hidden></p>
+    <button type="submit" id="anBoton" class="primario oscuro">Anular venta</button>
+  </form>
 </div>
 
 <!-- Estado de cuenta -->
@@ -311,6 +480,28 @@
     <input id="abNota" class="txt" maxlength="200" autocomplete="off" placeholder="Ej: abono al bulto de ponedoras">
     <p id="abError" class="error" role="alert" hidden></p>
     <button type="submit" id="abGuardar" class="primario">Guardar abono</button>
+  </form>
+</div>
+
+<!-- Salida de plata del cajón -->
+<div id="hojaSalida" class="picker" hidden>
+  <form id="formSalida" class="picker-caja" role="dialog" aria-modal="true" aria-labelledby="salTit" novalidate>
+    <div class="picker-top">
+      <h2 id="salTit">Salida del cajón</h2>
+      <button type="button" id="salCerrar" class="ico" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="suave" id="salFecha"></p>
+    <p class="suave">Solo la plata que se saca del cajón del día. Los gastos que se pagan con el efectivo guardado van en la pestaña Gastos de la hoja.</p>
+    <label for="salConcepto" class="etq">¿En qué se gastó?</label>
+    <input id="salConcepto" class="txt" maxlength="100" autocomplete="off" placeholder="Ej: flete de concentrado">
+    <label for="salValor" class="etq">Valor</label>
+    <div class="caja valor"><span aria-hidden="true">$</span><input id="salValor" inputmode="numeric" autocomplete="off"></div>
+    <label for="salNota" class="etq">Nota (opcional)</label>
+    <input id="salNota" class="txt" maxlength="200" autocomplete="off">
+    <p id="salError" class="error" role="alert" hidden></p>
+    <button type="submit" class="primario">Guardar salida</button>
   </form>
 </div>
 
@@ -361,6 +552,8 @@
     cola: [], enviando: false, enviandoDesde: 0, envioN: 0, sinRed: false, errorAcceso: false,
     catalogoHora: 0, catalogoIntento: 0, pidiendoCat: false, catalogoFallo: false, avisoCat: '', cargando: true,
     cartera: null, carteraHora: 0, carteraIntento: 0, pidiendoCart: false, carteraFallo: false,
+    cajas: {}, cajaFecha: '', cajaIntento: 0, pidiendoCaja: false, cajaFallo: false, cajaError: '', cierreArmado: false,
+    precioBusca: '', precioCat: '', precioLista: [], cats: [],
     filtro: 'saldo', buscaCli: '', cartLista: [],
     estado: null, abono: null, instalar: null,
     ultUnidad: {}, borrarArmado: null, resultados: []
@@ -373,7 +566,7 @@
   };
   function guardarLocal() {
     LS.set('appv_cola', S.cola);
-    LS.set('appv_carrito', { cliente: S.cliente, pago: S.pago, lineas: S.lineas });
+    LS.set('appv_carrito', { cliente: S.cliente, pago: S.pago, lineas: S.lineas, corrige: S.corrige || null });
     LS.set('appv_unidad', S.ultUnidad);
     LS.set('appv_saldos', S.saldo);
   }
@@ -504,7 +697,7 @@
     if (p.st == null) return null;
     var s = p.st;
     S.cola.forEach(function (v) {
-      if (v.error || v.tipo === 'abono') return;
+      if (v.error || v.tipo !== 'venta') return;
       v.lineas.forEach(function (l) { if (l.p === p.n) s -= sueltasDe(l, p); });
     });
     if (conCarrito) S.lineas.forEach(function (l) { if (l.p === p.n) s -= sueltasDe(l, p); });
@@ -597,6 +790,10 @@
     $('btnEntrar').textContent = 'Revisando…';
     llamar('appvCatalogo', pin).then(function (c) {
       if (c && c.ok) {
+        if (!S.vendedor || S.vendedor.nombre !== c.vendedor) {
+          S.cajas = {}; LS.set('appv_cajas', {});
+          S.ventasDia = {}; LS.set('appv_ventas_dia', {});
+        }
         S.vendedor = { pin: pin, nombre: c.vendedor };
         LS.set('appv_vendedor', S.vendedor);
         $('entrar').hidden = true;
@@ -650,13 +847,14 @@
     if (!S.vendedor) { abrirEntrar('Escriba su PIN para guardar la venta.'); return; }
     var venta = {
       tipo: 'venta', id: nuevoId('V'), pin: S.vendedor.pin, vendedor: S.vendedor.nombre,
-      fecha: hoyISO(), cliente: S.cliente, pago: S.pago,
+      fecha: S.corrige && S.corrige.fecha <= hoyISO() ? S.corrige.fecha : hoyISO(), cliente: S.cliente, pago: S.pago,
       lineas: S.lineas.map(function (l) { return { p: l.p, u: l.u, q: l.q, precio: l.precio }; }),
       total: Math.round(total()), intentos: 0
     };
     S.lineas.forEach(function (l) { S.ultUnidad[l.p] = l.u; });
     S.cola.push(venta);
     S.lineas = [];
+    S.corrige = null;
     S.cliente = clienteDefecto();
     S.pago = 'Efectivo';
     guardarLocal();
@@ -670,15 +868,25 @@
     if (S.enviando) return;
     var v = S.cola.filter(function (x) { return !x.error; })[0];
     if (!v) return;
-    var esAbono = v.tipo === 'abono';
     var turno = ++S.envioN;
     S.enviando = true;
     S.enviandoDesde = Date.now();
     render();
-    var datos = esAbono
-      ? { id: v.id, pin: v.pin, fecha: v.fecha, cliente: v.cliente, valor: v.valor, pago: v.pago, nota: v.nota }
-      : { id: v.id, pin: v.pin, fecha: v.fecha, cliente: v.cliente, pago: v.pago, lineas: v.lineas, total: v.total };
-    llamar(esAbono ? 'appvGuardarAbono' : 'appvGuardarVenta', datos).then(function (r) {
+    var datos, fn;
+    if (v.tipo === 'abono') {
+      fn = 'appvGuardarAbono';
+      datos = { id: v.id, pin: v.pin, fecha: v.fecha, cliente: v.cliente, valor: v.valor, pago: v.pago, nota: v.nota };
+    } else if (v.tipo === 'salida') {
+      fn = 'appvGuardarSalida';
+      datos = { id: v.id, pin: v.pin, fecha: v.fecha, concepto: v.concepto, valor: v.valor, nota: v.nota };
+    } else if (v.tipo === 'cierre') {
+      fn = 'appvCerrarCaja';
+      datos = { id: v.id, pin: v.pin, fecha: v.fecha, contado: v.contado, nota: v.nota };
+    } else {
+      fn = 'appvGuardarVenta';
+      datos = { id: v.id, pin: v.pin, fecha: v.fecha, cliente: v.cliente, pago: v.pago, lineas: v.lineas, total: v.total };
+    }
+    llamar(fn, datos).then(function (r) {
       // Puede llegar tarde (después de darlo por colgado): se procesa igual, sin pisar un envío más nuevo.
       if (turno === S.envioN) S.enviando = false;
       conecto();
@@ -689,8 +897,10 @@
           if (S.porNombre[n] && r.stock[n] != null) S.porNombre[n].st = r.stock[n];
         });
         if (r.cliente && r.saldo != null) fijarSaldo(r.cliente, r.saldo);
-        if (sigue) toast(esAbono ? 'Abono guardado en la hoja · ' + pesos(v.valor) : 'Venta guardada en la hoja · ' + pesos(v.total));
+        if (sigue) toast(mensajeGuardado(v, r));
         if (S.estado && S.estado.cliente === v.cliente) cargarEstado(v.cliente);
+        // Cuando ya no queda nada por enviar, la caja que se está viendo se vuelve a pedir a la hoja.
+        if (S.vista === 'caja' && !S.cola.some(function (x) { return !x.error; })) S.cajaPendienteRecargar = true;
       } else if (sigue) {
         v.intentos = (v.intentos || 0) + 1;
         if ((r && r.permanente) || v.intentos >= 5) v.error = (r && r.msg) || 'La hoja no lo aceptó.';
@@ -698,11 +908,23 @@
       guardarLocal();
       render();
       if (r && r.ok) enviarCola();
+      if (S.cajaPendienteRecargar) { S.cajaPendienteRecargar = false; cargarCaja(S.cajaFecha); }
     }, function (e) {
       if (turno === S.envioN) S.enviando = false;
       fallo(e);
       render();
     });
+  }
+
+  function mensajeGuardado(v, r) {
+    if (v.tipo === 'abono') return 'Abono guardado en la hoja · ' + pesos(v.valor);
+    if (v.tipo === 'salida') return 'Salida guardada en la hoja · ' + pesos(v.valor);
+    if (v.tipo === 'cierre') {
+      if (!r || r.diferencia == null) return 'Caja cerrada.';
+      if (r.diferencia === 0) return 'Caja cerrada: cuadra exacto.';
+      return 'Caja cerrada: ' + (r.diferencia > 0 ? 'sobraron ' : 'faltaron ') + pesos(Math.abs(r.diferencia)) + '.';
+    }
+    return 'Venta guardada en la hoja · ' + pesos(v.total);
   }
 
   /* ---------- Pintar: general ---------- */
@@ -716,21 +938,28 @@
     $('vistaVender').hidden = S.vista !== 'vender';
     $('pieVender').hidden = S.vista !== 'vender';
     $('vistaCartera').hidden = S.vista !== 'cartera';
+    $('vistaPrecios').hidden = S.vista !== 'precios';
+    $('vistaCaja').hidden = S.vista !== 'caja';
     var av = avisoHTML();
-    $('avisoV').innerHTML = av;
-    $('avisoC').innerHTML = av;
+    ['avisoV', 'avisoC', 'avisoP', 'avisoK'].forEach(function (id) { $(id).innerHTML = av; });
     if (S.vista === 'vender') renderVender();
+    else if (S.vista === 'precios') renderPrecios();
+    else if (S.vista === 'caja') renderCaja();
     else renderCartera();
     if (S.estado) renderEstado();
+    if (S.vd) renderVentasDia();
   }
 
   function contarPendientes(lista) {
-    var v = lista.filter(function (x) { return x.tipo !== 'abono'; }).length;
-    var a = lista.length - v;
+    var n = { venta: 0, abono: 0, salida: 0, cierre: 0 };
+    lista.forEach(function (x) { n[x.tipo || 'venta'] = (n[x.tipo || 'venta'] || 0) + 1; });
     var t = [];
-    if (v) t.push(v + (v === 1 ? ' venta' : ' ventas'));
-    if (a) t.push(a + (a === 1 ? ' abono' : ' abonos'));
-    return t.join(' y ');
+    if (n.venta) t.push(n.venta + (n.venta === 1 ? ' venta' : ' ventas'));
+    if (n.abono) t.push(n.abono + (n.abono === 1 ? ' abono' : ' abonos'));
+    if (n.salida) t.push(n.salida + (n.salida === 1 ? ' salida de caja' : ' salidas de caja'));
+    if (n.cierre) t.push(n.cierre + (n.cierre === 1 ? ' cierre de caja' : ' cierres de caja'));
+    if (t.length < 2) return t.join('');
+    return t.slice(0, -1).join(', ') + ' y ' + t[t.length - 1];
   }
 
   function avisoHTML() {
@@ -739,7 +968,7 @@
     if (S.errorAcceso) h.push('<div class="av mal">La hoja respondió con una página y no con datos. En Apps Script, revise que la implementación diga «Cualquier persona» y que sea la versión nueva.</div>');
     if (S.instalar) h.push('<div class="av info"><span>Puede instalar la app en este celular.</span><span class="av-btns"><button type="button" class="mini" data-av="instalar">Instalar</button></span></div>');
     if (S.cargando && !S.productos.length && S.vendedor) h.push('<div class="av info">Cargando productos y precios…</div>');
-    if (S.catalogoFallo && S.vista === 'vender') {
+    if (S.catalogoFallo && (S.vista === 'vender' || S.vista === 'precios')) {
       var motivo = S.avisoCat ? esc(S.avisoCat) + ' ' : 'Sin conexión con la hoja. ';
       h.push(S.productos.length
         ? '<div class="av poco"><span>' + motivo + 'Uso los precios guardados en este celular.</span><span class="av-btns"><button type="button" class="mini" data-av="recargar">Reintentar</button></span></div>'
@@ -754,10 +983,18 @@
     }
     S.cola.filter(function (v) { return v.error; }).forEach(function (v) {
       var armado = S.borrarArmado === v.id;
-      var quien = v.vendedor && (!S.vendedor || v.vendedor !== S.vendedor.nombre) ? ', ' + v.vendedor : '';
-      var que = v.tipo === 'abono' ? 'el abono de ' + pesos(v.valor) : 'la venta de ' + pesos(v.total);
-      h.push('<div class="av mal"><span>No se guardó ' + que + ' (' + esc(String(v.cliente).trim() + quien) + '): ' + esc(v.error) + '</span>' +
-        '<span class="av-btns"><button type="button" class="mini" data-av="recuperar" data-v="' + v.id + '">' + (v.tipo === 'abono' ? 'Corregir' : 'Al carrito') + '</button>' +
+      var quien = v.vendedor && (!S.vendedor || v.vendedor !== S.vendedor.nombre) ? v.vendedor : '';
+      var que, de, rec = '';
+      if (v.tipo === 'salida') { que = 'la salida de caja de ' + pesos(v.valor); de = v.concepto; }
+      else if (v.tipo === 'cierre') { que = 'el cierre de caja del ' + ddmm(v.fecha); de = ''; }
+      else {
+        que = v.tipo === 'abono' ? 'el abono de ' + pesos(v.valor) : 'la venta de ' + pesos(v.total);
+        de = String(v.cliente).trim();
+        rec = '<button type="button" class="mini" data-av="recuperar" data-v="' + v.id + '">' + (v.tipo === 'abono' ? 'Corregir' : 'Al carrito') + '</button>';
+      }
+      var parentesis = [de, quien].filter(Boolean).join(', ');
+      h.push('<div class="av mal"><span>No se guardó ' + que + (parentesis ? ' (' + esc(parentesis) + ')' : '') + ': ' + esc(v.error) + '</span>' +
+        '<span class="av-btns">' + rec +
         '<button type="button" class="mini" data-av="borrar" data-v="' + v.id + '">' + (armado ? '¿Seguro?' : 'Borrar') + '</button></span></div>');
     });
     return h.join('');
@@ -765,6 +1002,12 @@
 
   /* ---------- Pintar: Vender ---------- */
   function renderVender() {
+    $('avisoCorrige').hidden = !S.corrige;
+    if (S.corrige) {
+      $('avisoCorrigeTxt').textContent = S.corrige.fecha !== hoyISO()
+        ? 'Está corrigiendo una venta del ' + ddmm(S.corrige.fecha) + '. Al guardar, queda con esa fecha.'
+        : 'Está corrigiendo una venta anulada. Revise y guarde.';
+    }
     renderCliente();
     renderPago();
     renderCarrito();
@@ -1169,6 +1412,509 @@
     enviarCola();
   }
 
+  /* ---------- Precios ---------- */
+  function chipExistencia(p) {
+    var s = existencia(p, false);
+    var u = p.e === 1 ? p.uc : p.us;
+    if (s == null) return { k: 'gris', t: 'Sin dato de inventario' };
+    if (s < 0) return { k: 'mal', t: 'La hoja da ' + cant(s) + ' ' + u };
+    if (s === 0) return { k: 'mal', t: 'Agotado' };
+    if ((p.e > 1 && s < p.e) || (p.e === 1 && s <= 2)) return { k: 'poco', t: 'Poco: quedan ' + partes(p, s) };
+    return { k: 'ok', t: 'Quedan ' + partes(p, s) };
+  }
+
+  function renderPrecios() {
+    // Categorías, de la que tiene más productos a la que tiene menos.
+    var cuenta = {};
+    S.productos.forEach(function (p) { var c = p.cat || 'Otros'; cuenta[c] = (cuenta[c] || 0) + 1; });
+    S.cats = Object.keys(cuenta).sort(function (a, b) { return cuenta[b] - cuenta[a] || a.localeCompare(b); });
+    if (S.precioCat && !cuenta[S.precioCat]) S.precioCat = '';
+    $('chipsCat').innerHTML = ['<button type="button" data-cat="-1" aria-pressed="' + (!S.precioCat) + '">Todas</button>']
+      .concat(S.cats.map(function (c, i) {
+        return '<button type="button" data-cat="' + i + '" aria-pressed="' + (S.precioCat === c) + '">' + esc(c) + '</button>';
+      })).join('');
+
+    var q = norm(S.precioBusca);
+    var palabras = q ? q.split(' ') : [];
+    var lista = S.productos.filter(function (p) {
+      if (S.precioCat && (p.cat || 'Otros') !== S.precioCat) return false;
+      var n = p._n || (p._n = norm(p.n));
+      return palabras.every(function (w) { return n.indexOf(w) >= 0; });
+    }).sort(function (a, b) { return a._n.localeCompare(b._n); });
+    S.precioLista = lista;
+
+    $('precioCuenta').textContent = lista.length + (lista.length === 1 ? ' producto' : ' productos');
+    var MAX = 60;
+    if (!S.productos.length) {
+      $('listaPrecios').innerHTML = '<div class="vacio">' + (S.cargando ? 'Cargando productos…' : 'Todavía no hay productos cargados.') + '</div>';
+    } else if (!lista.length) {
+      $('listaPrecios').innerHTML = '<div class="vacio">No hay productos con "' + esc(S.precioBusca) + '".</div>';
+    } else {
+      $('listaPrecios').innerHTML = lista.slice(0, MAX).map(function (p, i) {
+        var precios = [];
+        if (p.pc) precios.push([p.uc, p.pc]);
+        if (p.e > 1 && p.ps) precios.push([p.us, p.ps]);
+        if (p.e > 1 && p.pa) precios.push(['Arroba', Math.round(p.pa * KG_ARROBA)]);
+        var ch = chipExistencia(p);
+        return '<article class="pcard"><span class="pcard-nom">' + esc(p.n) + '</span>' +
+          (precios.length
+            ? '<div class="pprecios">' + precios.map(function (x) { return '<div class="pprecio"><span>' + esc(x[0]) + '</span><strong>' + pesos(x[1]) + '</strong></div>'; }).join('') + '</div>'
+            : '<span class="chip mal">Sin precio en la hoja</span>') +
+          '<div class="pcard-pie"><span class="chip ' + ch.k + '">' + esc(ch.t) + '</span>' +
+          '<button type="button" class="btn-abonar" data-vender="' + i + '" aria-label="Agregar ' + esc(p.n) + ' a la venta">+ Venta</button></div></article>';
+      }).join('') + (lista.length > MAX ? '<div class="vacio">Y ' + (lista.length - MAX) + ' más. Escriba para buscar.</div>' : '');
+    }
+
+    // Lo que hay que revisar en el inventario: existencias negativas y agotados.
+    var neg = S.productos.filter(function (p) { var s = existencia(p, false); return s != null && s < 0; })
+      .sort(function (a, b) { return existencia(a, false) - existencia(b, false); });
+    var ago = S.productos.filter(function (p) { return existencia(p, false) === 0; })
+      .sort(function (a, b) { return norm(a.n).localeCompare(norm(b.n)); });
+    $('revisar').hidden = !(neg.length || ago.length);
+    var tit = [];
+    if (neg.length) tit.push(neg.length + (neg.length === 1 ? ' con inventario negativo' : ' con inventario negativo'));
+    if (ago.length) tit.push(ago.length + (ago.length === 1 ? ' agotado' : ' agotados'));
+    $('revisarTit').textContent = 'Para revisar en el inventario: ' + tit.join(' · ');
+    $('revisarLista').innerHTML = neg.map(function (p) {
+      return '<div class="rev-fila"><span>' + esc(p.n) + '</span><b>Da ' + cant(existencia(p, false)) + ' ' + esc(p.e === 1 ? p.uc : p.us) + '</b></div>';
+    }).concat(ago.map(function (p) {
+      return '<div class="rev-fila"><span>' + esc(p.n) + '</span><b>Agotado</b></div>';
+    })).join('');
+  }
+
+  /* ---------- Caja ---------- */
+  function isoADate(iso) { var f = iso.split('-'); return new Date(+f[0], +f[1] - 1, +f[2]); }
+  function moverDia(iso, n) {
+    var d = isoADate(iso);
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function leerContado() {
+    var t = String($('contado').value).replace(/[^\d]/g, '');
+    return t === '' ? null : parseInt(t, 10);
+  }
+
+  function cargarCaja(fecha) {
+    if (!S.vendedor || S.pidiendoCaja === fecha) return;
+    S.pidiendoCaja = fecha;
+    S.cajaIntento = Date.now();
+    render();
+    llamar('appvCaja', { pin: S.vendedor.pin, fecha: fecha }).then(function (r) {
+      if (S.pidiendoCaja === fecha) S.pidiendoCaja = false;
+      if (r && r.ok) {
+        S.cajas[r.fecha] = { d: r, t: Date.now() };
+        var claves = Object.keys(S.cajas).sort().reverse();
+        claves.slice(7).forEach(function (k) { delete S.cajas[k]; });
+        LS.set('appv_cajas', S.cajas);
+        S.cajaFallo = false; S.cajaError = '';
+        conecto();
+      } else if (r && r.auth) {
+        cerrarSesion(r.msg);
+      } else {
+        S.cajaFallo = true; S.cajaError = (r && r.msg) || '';
+      }
+      render();
+    }, function (e) {
+      if (S.pidiendoCaja === fecha) S.pidiendoCaja = false;
+      S.cajaFallo = true; S.cajaError = '';
+      fallo(e);
+      render();
+    });
+  }
+
+  /** Lo de este celular que todavía no llega a la hoja, para esa fecha. */
+  function pendientesCaja(fecha) {
+    var p = { ventasEf: 0, ventasTr: 0, ventasCr: 0, abonosEf: 0, abonosTr: 0, salidas: [], salidasTotal: 0, n: 0, cierres: [], cuantos: 0 };
+    S.cola.forEach(function (x) {
+      if (x.error || x.fecha !== fecha) return;
+      p.cuantos++;
+      if (x.tipo === 'venta') {
+        if (x.pago === 'Efectivo') p.ventasEf += x.total;
+        else if (x.pago === 'Transferencia') p.ventasTr += x.total;
+        else p.ventasCr += x.total;
+        p.n++;
+      } else if (x.tipo === 'abono') {
+        if (x.pago === 'Efectivo') p.abonosEf += x.valor; else p.abonosTr += x.valor;
+      } else if (x.tipo === 'salida') {
+        p.salidasTotal += x.valor;
+        p.salidas.push({ c: x.concepto, v: x.valor, nota: x.nota, pend: true });
+      } else if (x.tipo === 'cierre') {
+        p.cierres.push({ cerro: x.vendedor, contado: x.contado, pend: true });
+      }
+    });
+    return p;
+  }
+
+  function cuentasCaja() {
+    var g = S.cajas[S.cajaFecha];
+    var d = g && g.d;
+    var p = pendientesCaja(S.cajaFecha);
+    if (!d) return { d: null, p: p };
+    var k = {
+      base: d.base,
+      ventasEf: d.ventasEf + p.ventasEf, ventasTr: d.ventasTr + p.ventasTr, ventasCr: d.ventasCr + p.ventasCr,
+      abonosEf: d.abonosEf + p.abonosEf, abonosTr: d.abonosTr + p.abonosTr,
+      salidasTotal: d.salidasTotal + p.salidasTotal
+    };
+    k.esperado = k.base + k.ventasEf + k.abonosEf - k.salidasTotal;
+    k.total = k.ventasEf + k.ventasTr + k.ventasCr;
+    k.transfer = k.ventasTr + k.abonosTr;
+    k.nVentas = d.nVentas + p.n;
+    return { d: d, p: p, k: k, hora: g.t };
+  }
+
+  function renderCaja() {
+    var hoy = hoyISO();
+    if (!S.cajaFecha || S.cajaFecha > hoy) S.cajaFecha = hoy;
+    $('cajaFecha').textContent = S.cajaFecha === hoy ? 'Hoy, ' + fechaCorta(isoADate(S.cajaFecha)).toLowerCase() : fechaCorta(isoADate(S.cajaFecha));
+    $('cajaDespues').disabled = S.cajaFecha >= hoy;
+    var c = cuentasCaja();
+    var d = c.d, k = c.k, p = c.p;
+
+    if (!d) {
+      var msg = S.pidiendoCaja ? 'Cargando la caja…' :
+        (S.cajaError ? esc(S.cajaError) : (S.cajaFallo ? 'Sin conexión, y este celular no tiene guardada la caja de este día.' : ''));
+      $('cajaCuadre').innerHTML = '<div class="cuadre"><span class="lbl">Efectivo que debe haber en el cajón</span><span class="big">—</span>' +
+        (msg ? '<span class="pie-nota">' + msg + '</span>' : '') + '</div>';
+      $('cajaResto').innerHTML = '';
+      renderContado(null);
+      return;
+    }
+
+    var notas = [];
+    if (p.cuantos) notas.push('Incluye ' + p.cuantos + (p.cuantos === 1 ? ' movimiento' : ' movimientos') + ' de este celular que todavía no llega a la hoja.');
+    notas.push('Lo que otro celular no haya enviado todavía no aparece aquí.');
+    $('cajaCuadre').innerHTML = '<div class="cuadre">' +
+      '<span class="lbl">Efectivo que debe haber en el cajón</span>' +
+      '<span class="big">' + pesos(k.esperado) + '</span>' +
+      '<div class="filas">' +
+        '<div class="fila"><span>Base de la mañana</span><b>' + pesos(k.base) + '</b></div>' +
+        '<div class="fila"><span>+ Ventas en efectivo</span><b>' + pesos(k.ventasEf) + '</b></div>' +
+        '<div class="fila"><span>+ Abonos en efectivo</span><b>' + pesos(k.abonosEf) + '</b></div>' +
+        '<div class="fila"><span>− Salidas del cajón</span><b>' + pesos(k.salidasTotal) + '</b></div>' +
+      '</div>' +
+      '<span class="pie-nota">' + esc(notas.join(' ')) + '</span>' +
+    '</div>';
+
+    var h = [];
+    if (S.pidiendoCaja) h.push('<div class="av info">Actualizando…</div>');
+    else if (S.cajaFallo) h.push('<div class="av poco">Sin conexión. Datos de las ' + horaCorta(c.hora) + '.</div>');
+
+    h.push('<div class="tarjeta"><div class="tarjeta-fila"><span class="etq">Recibido por transferencia</span><strong>' + pesos(k.transfer) + '</strong></div>' +
+      '<span class="suave">Ventas ' + pesos(k.ventasTr) + ' + abonos ' + pesos(k.abonosTr) + '. No está en el cajón.</span></div>');
+
+    var tiles = [['Total vendido', pesos(k.total)], ['Fiado', pesos(k.ventasCr)], ['Número de ventas', String(k.nVentas)]];
+    if (d.verGanancia) tiles.push(['Ganancia aproximada' + (p.n ? ' (sin lo por enviar)' : ''), pesos(d.ganancia || 0)]);
+    if (d.anuladas) tiles.push([d.anuladas === 1 ? '1 venta anulada' : d.anuladas + ' ventas anuladas', pesos(d.anuladoTotal || 0)]);
+    h.push('<div class="tiles">' + tiles.map(function (t) { return '<div class="tile"><span>' + esc(t[0]) + '</span><strong>' + t[1] + '</strong></div>'; }).join('') + '</div>');
+
+    var salidas = (d.salidas || []).concat(p.salidas);
+    if (salidas.length) {
+      h.push('<div class="tarjeta"><span class="etq">Salidas del cajón</span><ul class="mov-lista">' + salidas.map(function (s) {
+        return '<li><span>' + esc(s.c) + (s.nota ? ' · ' + esc(s.nota) : '') + (s.pend ? ' <em class="pend">por enviar</em>' : '') + '</span><b>−' + pesos(s.v) + '</b></li>';
+      }).join('') + '</ul></div>');
+    }
+
+    var cierres = (d.cierres || []).concat(p.cierres);
+    if (cierres.length) {
+      h.push('<div class="tarjeta"><span class="etq">Cierres de este día</span><ul class="mov-lista">' + cierres.map(function (x) {
+        if (x.pend) return '<li><span>' + esc(x.cerro || '') + ' contó ' + pesos(x.contado) + ' <em class="pend">por enviar</em></span><b></b></li>';
+        var dif = x.diferencia;
+        var res = dif == null ? '' : dif === 0 ? 'cuadró' : (dif > 0 ? 'sobraron ' : 'faltaron ') + pesos(Math.abs(dif));
+        return '<li><span>' + esc(x.hora) + ' · ' + esc(x.cerro) + ' contó ' + pesos(x.contado || 0) + '</span><b>' + esc(res) + '</b></li>';
+      }).join('') + '</ul></div>');
+    }
+    h.push('<button type="button" class="secundario" data-caja="ventas">Ver las ventas de este día</button>');
+    $('cajaResto').innerHTML = h.join('');
+    renderContado(k);
+  }
+
+  function renderContado(k) {
+    var res = $('contadoRes');
+    var v = leerContado();
+    if (!k || v == null) { res.hidden = true; return; }
+    var dif = v - k.esperado;
+    var t, cls;
+    if (dif === 0) { t = 'Cuadra exacto.'; cls = 'ok'; }
+    else if (dif > 0) { t = 'Sobran ' + pesos(dif) + '.'; cls = 'poco'; }
+    else { t = 'Faltan ' + pesos(-dif) + '.'; cls = 'mal'; }
+    var guardar = v - k.base;
+    if (guardar > 0) t += ' Deje la base de ' + pesos(k.base) + ' y guarde ' + pesos(guardar) + '.';
+    res.textContent = t;
+    res.className = 'conteo ' + cls;
+    res.hidden = false;
+  }
+
+  function desarmarCierre() {
+    S.cierreArmado = false;
+    $('btnCerrar').textContent = 'Cerrar caja';
+  }
+  function cerrarCaja() {
+    $('cierreError').hidden = true;
+    var v = leerContado();
+    if (v == null) {
+      $('cierreError').textContent = 'Escriba cuánto efectivo contó en el cajón.';
+      $('cierreError').hidden = false;
+      $('contado').focus();
+      return;
+    }
+    if (!S.vendedor) { abrirEntrar('Escriba su PIN para cerrar la caja.'); return; }
+    if (!S.cierreArmado) {
+      S.cierreArmado = true;
+      $('btnCerrar').textContent = 'Toque otra vez para cerrar con ' + pesos(v);
+      clearTimeout(S.cierreTimer);
+      S.cierreTimer = setTimeout(desarmarCierre, 6000);
+      return;
+    }
+    clearTimeout(S.cierreTimer);
+    desarmarCierre();
+    S.cola.push({ tipo: 'cierre', id: nuevoId('C'), pin: S.vendedor.pin, vendedor: S.vendedor.nombre, fecha: S.cajaFecha, contado: v, nota: '', intentos: 0 });
+    $('contado').value = '';
+    guardarLocal();
+    render();
+    toast(S.sinRed ? 'Cierre guardado en el celular. Se envía cuando vuelva el internet.' : 'Cerrando caja…');
+    enviarCola();
+  }
+
+  function abrirSalida() {
+    if (!S.vendedor) { abrirEntrar('Escriba su PIN para registrar la salida.'); return; }
+    $('salFecha').textContent = 'Fecha: ' + (S.cajaFecha === hoyISO() ? 'hoy' : ddmmaaaa(S.cajaFecha)) + '.';
+    $('salConcepto').value = '';
+    $('salValor').value = '';
+    $('salNota').value = '';
+    $('salError').hidden = true;
+    $('hojaSalida').hidden = false;
+    setTimeout(function () { $('salConcepto').focus(); }, 50);
+  }
+  function cerrarSalida() { $('hojaSalida').hidden = true; $('btnSalida').focus(); }
+  function guardarSalida() {
+    var concepto = $('salConcepto').value.trim();
+    var valor = leerPrecio($('salValor').value);
+    var err = !concepto ? 'Escriba en qué se gastó.' : !valor ? 'Escriba el valor.' : '';
+    if (err) { $('salError').textContent = err; $('salError').hidden = false; return; }
+    S.cola.push({ tipo: 'salida', id: nuevoId('S'), pin: S.vendedor.pin, vendedor: S.vendedor.nombre, fecha: S.cajaFecha,
+      concepto: concepto.slice(0, 100), valor: valor, nota: $('salNota').value.trim().slice(0, 200), intentos: 0 });
+    guardarLocal();
+    $('hojaSalida').hidden = true;
+    render();
+    toast(S.sinRed ? 'Salida guardada en el celular. Se envía cuando vuelva el internet.' : 'Guardando salida de ' + pesos(valor) + '…');
+    enviarCola();
+  }
+
+  /* ---------- Ventas del día, anular y corregir ---------- */
+  function abrirVentas(fecha) {
+    if (!S.vendedor) { abrirEntrar(''); return; }
+    S.vd = { fecha: fecha && fecha <= hoyISO() ? fecha : hoyISO(), quitarArmado: null };
+    $('panelVentas').hidden = false;
+    $('vdCuerpo').scrollTop = 0;
+    renderVentasDia();
+    cargarVentasDia(S.vd.fecha); // muestra lo guardado y pide la lista nueva
+    setTimeout(function () { $('vdVolver').focus(); }, 50);
+  }
+  function cerrarVentas() {
+    $('panelVentas').hidden = true;
+    S.vd = null;
+    render();
+  }
+  function cargarVentasDia(fecha) {
+    if (!S.vendedor || !S.vd) return;
+    S.vd.cargando = true; S.vd.error = ''; S.vd.fallo = false;
+    renderVentasDia();
+    llamar('appvVentasDia', { pin: S.vendedor.pin, fecha: fecha }).then(function (r) {
+      if (!S.vd || S.vd.fecha !== fecha) return;
+      S.vd.cargando = false;
+      if (r && r.ok) {
+        S.ventasDia[r.fecha] = { d: r, t: Date.now() };
+        Object.keys(S.ventasDia).sort().reverse().slice(5).forEach(function (k) { delete S.ventasDia[k]; });
+        LS.set('appv_ventas_dia', S.ventasDia);
+        conecto();
+      } else if (r && r.auth) {
+        cerrarSesion(r.msg);
+      } else {
+        S.vd.error = (r && r.msg) || 'No se pudieron cargar las ventas.';
+      }
+      render();
+    }, function (e) {
+      if (!S.vd || S.vd.fecha !== fecha) return;
+      S.vd.cargando = false; S.vd.fallo = true;
+      fallo(e);
+      render();
+    });
+  }
+
+  function textoLineaVenta(l) {
+    var p = S.porNombre[l.p];
+    var anulada = l.dOrig != null || l.eOrig != null; // anulada: la cantidad quedó en cero; se muestra la original
+    var d = anulada ? l.dOrig : l.d;
+    var e = anulada ? l.eOrig : l.e;
+    var t = [];
+    if (d) t.push(cant(d) + ' ' + (p ? p.uc : 'completa'));
+    if (e) {
+      if (/arroba/i.test(l.nota || '')) t.push(cant(red(e / KG_ARROBA)) + ' arroba');
+      else t.push(cant(e) + ' ' + (p ? p.us : 'suelta'));
+    }
+    return (t.join(' + ') || '—') + ' · ' + l.p;
+  }
+  function textoLineaCola(l) {
+    var p = S.porNombre[l.p];
+    return cant(l.q) + ' ' + (p ? nombreUnidad(p, l.u) : l.u) + ' · ' + l.p;
+  }
+
+  function renderVentasDia() {
+    var vd = S.vd;
+    if (!vd) return;
+    var hoy = hoyISO();
+    $('vdFecha').textContent = vd.fecha === hoy ? 'Hoy' : fechaCorta(isoADate(vd.fecha));
+    $('vdDespues').disabled = vd.fecha >= hoy;
+    var g = S.ventasDia[vd.fecha];
+    var d = g && g.d;
+    var h = [];
+    if (vd.cargando) h.push('<div class="av info">' + (d ? 'Actualizando…' : 'Cargando las ventas…') + '</div>');
+    else if (vd.error) h.push('<div class="av mal">' + esc(vd.error) + '</div>');
+    else if (vd.fallo) h.push(d ? '<div class="av poco">Sin conexión. Lista de las ' + horaCorta(g.t) + '. Para anular se necesita internet.</div>'
+      : '<div class="av mal">Sin conexión, y este celular no tiene guardadas las ventas de este día.</div>');
+
+    // Lo de este celular que todavía no llega a la hoja.
+    var enviandoId = S.enviando ? (S.cola.filter(function (x) { return !x.error; })[0] || {}).id : null;
+    var pend = S.cola.filter(function (x) { return !x.error && x.tipo === 'venta' && x.fecha === vd.fecha; });
+    pend.slice().reverse().forEach(function (x) {
+      var armado = vd.quitarArmado === x.id;
+      h.push('<article class="vd-card"><div class="vd-top"><b>' + esc(horaCorta(parseInt(x.id.slice(1, 9), 36) || Date.now())) + ' · ' + esc(x.vendedor || '') +
+        ' <em class="pend">por enviar</em></b><strong>' + pesos(x.total) + '</strong></div>' +
+        '<span class="vd-sub">' + esc(String(x.cliente).trim()) + ' · ' + esc(x.pago) + '</span>' +
+        '<ul class="vd-lineas">' + x.lineas.map(function (l) { return '<li>' + esc(textoLineaCola(l)) + '</li>'; }).join('') + '</ul>' +
+        (x.id === enviandoId ? '<span class="vd-sub">Se está enviando a la hoja…</span>' :
+          '<div class="vd-btns"><button type="button" class="btn-abonar" data-pcorregir="' + x.id + '">Corregir</button>' +
+          '<button type="button" class="btn-peligro" data-pquitar="' + x.id + '">' + (armado ? '¿Seguro? Toque otra vez' : 'Quitar') + '</button></div>') +
+        '</article>');
+    });
+
+    if (d) {
+      var vivas = d.ventas.filter(function (v) { return !v.anulada; });
+      var suma = vivas.reduce(function (t, v) { return t + v.total; }, 0);
+      h.unshift('<p class="suave">' + vivas.length + (vivas.length === 1 ? ' venta' : ' ventas') + ' en la hoja · ' + pesos(suma) +
+        (d.ventas.length > vivas.length ? ' · ' + (d.ventas.length - vivas.length) + ' anulada' + (d.ventas.length - vivas.length > 1 ? 's' : '') : '') + '</p>');
+      d.ventas.forEach(function (v, i) {
+        var quien = v.manual ? 'Escrita en la hoja' : (v.hora ? v.hora + ' · ' : '') + (v.vendio || '');
+        var tot = v.anulada ? '<s>' + pesos(v.original) + '</s>' : '<strong>' + pesos(v.total) + '</strong>';
+        var btns = '';
+        if (v.puedeAnular) {
+          btns = '<div class="vd-btns"><button type="button" class="btn-abonar" data-corregir="' + i + '">Corregir</button>' +
+            '<button type="button" class="btn-peligro" data-anular="' + i + '">Anular</button></div>';
+        }
+        h.push('<article class="vd-card' + (v.anulada ? ' anulada' : '') + '"><div class="vd-top"><b>' + esc(quien) + '</b>' + tot + '</div>' +
+          '<span class="vd-sub">' + esc(String(v.cliente).trim()) + ' · ' + esc(v.pago) + '</span>' +
+          '<ul class="vd-lineas">' + v.lineas.map(function (l) { return '<li>' + esc(textoLineaVenta(l)) + '</li>'; }).join('') + '</ul>' +
+          (v.anulada ? '<span class="vd-anul">Anulada por ' + esc(v.anulada.por) + (v.anulada.cuando ? ' el ' + esc(v.anulada.cuando) : '') + ': ' + esc(v.anulada.motivo) + '</span>' : '') +
+          btns + '</article>');
+      });
+      if (!d.ventas.length && !pend.length) h.push('<div class="vacio">No hay ventas registradas este día.</div>');
+      if (!d.anulaTodo) h.push('<p class="suave">Usted puede anular solo sus propias ventas de hoy. Para otras, pídale al encargado.</p>');
+    } else if (!pend.length && !vd.cargando && !vd.fallo && !vd.error) {
+      h.push('<div class="vacio">No hay ventas registradas este día.</div>');
+    }
+    $('vdCuerpo').innerHTML = h.join('');
+  }
+
+  function quitarPendiente(id) {
+    var x = S.cola.filter(function (y) { return y.id === id; })[0];
+    if (!x) return;
+    var enviandoId = S.enviando ? (S.cola.filter(function (y) { return !y.error; })[0] || {}).id : null;
+    if (id === enviandoId) { toast('Se está enviando. Espere a que aparezca en la lista y anúlela ahí.'); return; }
+    if (S.vd.quitarArmado !== id) { S.vd.quitarArmado = id; renderVentasDia(); return; }
+    S.cola = S.cola.filter(function (y) { return y.id !== id; });
+    S.vd.quitarArmado = null;
+    guardarLocal();
+    render();
+    toast('Venta quitada. No se envía a la hoja.');
+  }
+  function corregirPendiente(id) {
+    var x = S.cola.filter(function (y) { return y.id === id; })[0];
+    if (!x) return;
+    var enviandoId = S.enviando ? (S.cola.filter(function (y) { return !y.error; })[0] || {}).id : null;
+    if (id === enviandoId) { toast('Se está enviando. Espere a que aparezca en la lista y corríjala ahí.'); return; }
+    if (S.lineas.length) { toast('Primero guarde o vacíe la venta que está armando.'); return; }
+    S.cola = S.cola.filter(function (y) { return y.id !== id; });
+    cargarAlCarrito({ cliente: x.cliente, pago: x.pago, fecha: x.fecha, lineas: x.lineas });
+  }
+  function cargarAlCarrito(v) {
+    S.cliente = v.cliente;
+    S.pago = v.pago;
+    S.lineas = v.lineas.map(function (l) { return { id: nuevoId('L'), p: l.p, u: l.u, q: l.q, precio: l.precio }; });
+    S.corrige = { fecha: v.fecha };
+    guardarLocal();
+    $('panelVentas').hidden = true;
+    S.vd = null;
+    irA('vender');
+  }
+
+  function abrirAnular(i, modo) {
+    var g = S.ventasDia[S.vd.fecha];
+    var v = g && g.d.ventas[i];
+    if (!v) return;
+    if (modo === 'corregir' && S.lineas.length) { toast('Primero guarde o vacíe la venta que está armando.'); return; }
+    S.anular = { v: v, modo: modo, fecha: S.vd.fecha };
+    $('anTit').textContent = (modo === 'corregir' ? 'Corregir venta de ' : 'Anular venta de ') + pesos(v.total);
+    $('anLineas').innerHTML = v.lineas.map(function (l) {
+      return '<li><span>' + esc(textoLineaVenta(l)) + '</span><b>' + pesos(l.t || 0) + '</b></li>';
+    }).join('');
+    $('anNota').textContent = (modo === 'corregir'
+      ? 'La venta se anula y sus productos pasan al carrito para que la arregle y la guarde otra vez'
+      : 'Los productos vuelven al inventario') +
+      (v.pago === 'Crédito' ? ' y se le quita la deuda a ' + String(v.cliente).trim() + '.' : '.') +
+      ' Queda registrado quién la anuló y por qué.';
+    $('anMotivo').value = modo === 'corregir' ? 'Corrección' : '';
+    Array.prototype.forEach.call($('anChips').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+    $('anError').hidden = true;
+    $('anBoton').disabled = false;
+    $('anBoton').textContent = modo === 'corregir' ? 'Anular y corregir' : 'Anular venta';
+    $('hojaAnular').hidden = false;
+    setTimeout(function () { $('anMotivo').focus(); }, 50);
+  }
+  function cerrarAnular() { $('hojaAnular').hidden = true; S.anular = null; }
+  function anError(t) { $('anError').textContent = t; $('anError').hidden = !t; }
+
+  function confirmarAnular() {
+    var a = S.anular;
+    if (!a) return;
+    var motivo = $('anMotivo').value.trim();
+    if (motivo.length < 3) { anError('Escriba o escoja por qué se anula.'); return; }
+    $('anBoton').disabled = true;
+    $('anBoton').textContent = 'Anulando…';
+    llamar('appvAnularVenta', { pin: S.vendedor.pin, id: a.v.id, motivo: motivo.slice(0, 150) }).then(function (r) {
+      if (S.anular !== a) return;
+      if (r && r.ok) {
+        conecto();
+        Object.keys(r.stock || {}).forEach(function (n) { if (S.porNombre[n] && r.stock[n] != null) S.porNombre[n].st = r.stock[n]; });
+        if (r.cliente && r.saldo != null) fijarSaldo(r.cliente, r.saldo);
+        if (S.cajas[a.fecha]) S.cajas[a.fecha].t = 0; // la caja de ese día se vuelve a pedir
+        cerrarAnular();
+        if (r.repetida) {
+          toast('Esa venta ya estaba anulada.');
+          if (S.vd) cargarVentasDia(S.vd.fecha);
+          return;
+        }
+        toast('Venta anulada · ' + pesos(r.total));
+        if (a.modo === 'corregir') {
+          cargarAlCarrito({ cliente: r.cliente, pago: r.pago, fecha: r.fecha, lineas: r.lineas });
+        } else if (S.vd) {
+          cargarVentasDia(S.vd.fecha);
+        }
+        return;
+      }
+      $('anBoton').disabled = false;
+      $('anBoton').textContent = a.modo === 'corregir' ? 'Anular y corregir' : 'Anular venta';
+      if (r && r.auth) { cerrarAnular(); cerrarSesion(r.msg); return; }
+      anError((r && r.msg) || 'La hoja no aceptó la anulación.');
+    }, function (e) {
+      if (S.anular !== a) return;
+      fallo(e);
+      $('anBoton').disabled = false;
+      $('anBoton').textContent = a.modo === 'corregir' ? 'Anular y corregir' : 'Anular venta';
+      anError('Sin conexión. Para anular una venta se necesita internet.');
+    });
+  }
+
   /* ---------- Navegación ---------- */
   function irA(vista) {
     S.vista = vista;
@@ -1176,6 +1922,7 @@
     $('cuerpo').scrollTop = 0;
     render();
     if (vista === 'cartera' && Date.now() - S.carteraHora > 2 * 60 * 1000 && Date.now() - S.carteraIntento > 20000) cargarCartera();
+    if (vista === 'caja' && tocaCaja(60 * 1000)) cargarCaja(S.cajaFecha);
   }
 
   /* ---------- Eventos ---------- */
@@ -1295,8 +2042,96 @@
     guardarLocal();
     render();
   }
-  $('avisoV').addEventListener('click', clickAviso);
-  $('avisoC').addEventListener('click', clickAviso);
+  ['avisoV', 'avisoC', 'avisoP', 'avisoK'].forEach(function (id) { $(id).addEventListener('click', clickAviso); });
+
+  // Precios
+  $('buscarPrecio').addEventListener('input', function () { S.precioBusca = this.value; render(); });
+  $('chipsCat').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    var i = +b.getAttribute('data-cat');
+    S.precioCat = i < 0 ? '' : (S.cats[i] || '');
+    render();
+  });
+  $('listaPrecios').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vender]');
+    if (!b) return;
+    var p = S.precioLista[+b.getAttribute('data-vender')];
+    if (!p) return;
+    agregar(p.n);
+    toast('Agregado a la venta: ' + p.n);
+  });
+
+  // Caja
+  function irADia(fecha) {
+    if (fecha > hoyISO()) return;
+    S.cajaFecha = fecha;
+    desarmarCierre();
+    render();
+    var g = S.cajas[fecha];
+    if (!g || Date.now() - g.t > 60 * 1000) cargarCaja(fecha);
+  }
+  $('cajaAntes').addEventListener('click', function () { irADia(moverDia(S.cajaFecha || hoyISO(), -1)); });
+  $('cajaDespues').addEventListener('click', function () { irADia(moverDia(S.cajaFecha || hoyISO(), 1)); });
+  $('contado').addEventListener('input', function () {
+    $('cierreError').hidden = true;
+    if (S.cierreArmado) desarmarCierre();
+    var c = cuentasCaja();
+    renderContado(c.k || null);
+  });
+  $('contado').addEventListener('blur', function () { var v = leerContado(); this.value = v == null ? '' : '$ ' + miles(v); });
+  $('btnCerrar').addEventListener('click', cerrarCaja);
+  $('cajaResto').addEventListener('click', function (e) {
+    if (e.target.closest('[data-caja="ventas"]')) abrirVentas(S.cajaFecha);
+  });
+
+  // Ventas del día, anular y corregir
+  $('btnVentasDia').addEventListener('click', function () { abrirVentas(hoyISO()); });
+  $('vdVolver').addEventListener('click', cerrarVentas);
+  $('vdAntes').addEventListener('click', function () {
+    if (!S.vd) return;
+    S.vd.fecha = moverDia(S.vd.fecha, -1); S.vd.quitarArmado = null; S.vd.error = ''; S.vd.fallo = false;
+    renderVentasDia(); cargarVentasDia(S.vd.fecha);
+  });
+  $('vdDespues').addEventListener('click', function () {
+    if (!S.vd) return;
+    var sig = moverDia(S.vd.fecha, 1);
+    if (sig > hoyISO()) return;
+    S.vd.fecha = sig; S.vd.quitarArmado = null; S.vd.error = ''; S.vd.fallo = false;
+    renderVentasDia(); cargarVentasDia(S.vd.fecha);
+  });
+  $('vdCuerpo').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || !S.vd) return;
+    if (b.hasAttribute('data-anular')) abrirAnular(+b.getAttribute('data-anular'), 'anular');
+    else if (b.hasAttribute('data-corregir')) abrirAnular(+b.getAttribute('data-corregir'), 'corregir');
+    else if (b.hasAttribute('data-pquitar')) quitarPendiente(b.getAttribute('data-pquitar'));
+    else if (b.hasAttribute('data-pcorregir')) corregirPendiente(b.getAttribute('data-pcorregir'));
+  });
+  $('anCerrar').addEventListener('click', cerrarAnular);
+  $('hojaAnular').addEventListener('click', function (e) { if (e.target === $('hojaAnular')) cerrarAnular(); });
+  $('anChips').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    Array.prototype.forEach.call($('anChips').querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    $('anMotivo').value = b.textContent;
+    anError('');
+  });
+  $('anMotivo').addEventListener('input', function () { anError(''); });
+  $('formAnular').addEventListener('submit', function (e) { e.preventDefault(); confirmarAnular(); });
+  $('btnDescartar').addEventListener('click', function () {
+    S.corrige = null;
+    S.lineas = [];
+    S.cliente = clienteDefecto();
+    S.pago = 'Efectivo';
+    guardarLocal();
+    render();
+  });
+  $('btnSalida').addEventListener('click', abrirSalida);
+  $('salCerrar').addEventListener('click', cerrarSalida);
+  $('hojaSalida').addEventListener('click', function (e) { if (e.target === $('hojaSalida')) cerrarSalida(); });
+  $('salValor').addEventListener('blur', function () { var v = leerPrecio(this.value); this.value = v ? miles(v) : ''; });
+  $('formSalida').addEventListener('submit', function (e) { e.preventDefault(); guardarSalida(); });
 
   $('guardar').addEventListener('click', guardar);
 
@@ -1352,27 +2187,37 @@
   function tocaCartera() {
     return S.vendedor && S.vista === 'cartera' && Date.now() - S.carteraHora > REFRESCAR_MS && Date.now() - S.carteraIntento > 60000;
   }
+  /** La caja se vuelve a pedir si lo guardado de ese día tiene más de `edad` (por defecto 2 minutos). */
+  function tocaCaja(edad) {
+    var g = S.cajas[S.cajaFecha || hoyISO()];
+    var hora = g ? g.t : 0;
+    return S.vendedor && S.vista === 'caja' && Date.now() - hora > (edad || 2 * 60 * 1000) && Date.now() - S.cajaIntento > 20000;
+  }
   window.addEventListener('online', function () {
     S.sinRed = false;
     enviarCola();
     if (tocaRefrescar()) cargarCatalogo();
     if (tocaCartera()) cargarCartera();
+    if (tocaCaja()) cargarCaja(S.cajaFecha);
   });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') return;
     enviarCola();
     if (tocaRefrescar()) cargarCatalogo();
     if (tocaCartera()) cargarCartera();
+    if (tocaCaja()) cargarCaja(S.cajaFecha);
   });
   setInterval(function () {
     // Con señal débil, una llamada puede quedarse colgada: después de 1 minuto se suelta y se reintenta.
     if (S.enviando && Date.now() - S.enviandoDesde > COLGADO_MS) { S.enviando = false; S.sinRed = true; render(); }
     if (S.pidiendoCat && Date.now() - S.catalogoIntento > COLGADO_MS) S.pidiendoCat = false;
     if (S.pidiendoCart && Date.now() - S.carteraIntento > COLGADO_MS) { S.pidiendoCart = false; S.carteraFallo = true; render(); }
+    if (S.pidiendoCaja && Date.now() - S.cajaIntento > COLGADO_MS) { S.pidiendoCaja = false; S.cajaFallo = true; render(); }
     enviarCola();
     if (document.visibilityState === 'visible') {
       if (tocaRefrescar()) cargarCatalogo();
       if (tocaCartera()) cargarCartera();
+      if (tocaCaja()) cargarCaja(S.cajaFecha);
     }
   }, REINTENTO_MS);
 
@@ -1386,12 +2231,16 @@
   if (S.vendedor && guardado && guardado.c) { aplicarCatalogo(guardado.c); S.cargando = false; }
   var cart = LS.get('appv_cartera');
   if (S.vendedor && cart && cart.c) { S.cartera = cart.c; S.carteraHora = cart.t || 0; }
+  if (S.vendedor) S.cajas = LS.get('appv_cajas') || {};
+  S.cajaFecha = hoyISO();
   var carrito = LS.get('appv_carrito');
   if (carrito) {
     S.lineas = carrito.lineas || [];
     S.pago = carrito.pago || 'Efectivo';
     if (carrito.cliente) S.cliente = carrito.cliente;
+    S.corrige = carrito.corrige || null;
   }
+  S.ventasDia = (S.vendedor && LS.get('appv_ventas_dia')) || {};
   if (!S.cliente) S.cliente = 'Varios';
   render();
   if (S.vendedor) cargarCatalogo();
