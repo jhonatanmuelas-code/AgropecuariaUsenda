@@ -1390,29 +1390,26 @@
     return movs;
   }
 
+  /**
+   * Mensaje de saldo por WhatsApp: el mismo que quedó aprobado en la pestaña Recordatorios.
+   * Lo usan el botón WhatsApp del estado de cuenta y el botón Cobrar.
+   */
+  function mensajeSaldo(nombre, debe) {
+    var saludo = 'Estimado(a) ' + nombreParaMensaje(nombre) + ', reciba un cordial saludo de Agropecuaria Usenda.';
+    var fecha = '(' + ddmmaaaa(hoyISO()) + ')';
+    var cierre = 'Atentamente,\nAgropecuaria Usenda';
+    if (debe > 0) {
+      return saludo + '\n\nLe recordamos que a la fecha ' + fecha + ' tiene un saldo pendiente de ' + pesos(debe) +
+        '. Le agradecemos acercarse al almacén para su abono o pago, o consignar por Nequi al 311 663 4153 (a nombre de Edgar León) y enviarnos el comprobante.' +
+        '\n\nSi ya pagó, por favor omita este mensaje.\n\n' + cierre;
+    }
+    if (debe < 0) return saludo + '\n\nLe informamos que a la fecha ' + fecha + ' tiene un saldo a favor de ' + pesos(-debe) + '.\n\n' + cierre;
+    return saludo + '\n\nLe informamos que a la fecha ' + fecha + ' no tiene saldo pendiente con nosotros. ¡Gracias por estar al día!\n\n' + cierre;
+  }
   function textoWhatsApp(e) {
-    var d = e.datos;
-    var L = ['*Agropecuaria Usenda*', 'Estado de cuenta de ' + e.cliente.trim() + ' al ' + ddmmaaaa(d.hoy || hoyISO()), ''];
-    if (d.deudaAnt) L.push('Deuda anterior' + (d.fechaDeudaAnt ? ' (' + ddmm(d.fechaDeudaAnt) + ')' : '') + ': ' + pesos(d.deudaAnt));
-    var fi = d.fiado.slice().sort(function (a, b) { return a.f < b.f ? -1 : a.f > b.f ? 1 : a.fila - b.fila; });
-    var ab = d.abonos.filter(function (a) { return !a.anulada; }).sort(function (a, b) { return a.f < b.f ? -1 : a.f > b.f ? 1 : a.fila - b.fila; });
-    var MAX = 20;
-    if (fi.length) {
-      L.push('Fiado:');
-      if (fi.length > MAX) L.push('(' + (fi.length - MAX) + ' compras anteriores no se muestran)');
-      fi.slice(-MAX).forEach(function (f) {
-        var c = cantTexto(f);
-        L.push('• ' + ddmm(f.f) + ' ' + f.p + (c ? ' (' + c + ')' : '') + ': ' + (f.t != null ? pesos(f.t) : '¿?'));
-      });
-    }
-    if (ab.length) {
-      L.push('', 'Abonos:');
-      if (ab.length > MAX) L.push('(' + (ab.length - MAX) + ' abonos anteriores no se muestran)');
-      ab.slice(-MAX).forEach(function (a) { L.push('• ' + ddmm(a.f) + ' ' + (a.pago || '') + ': ' + pesos(a.v || 0)); });
-    }
-    L.push('', 'Total fiado: ' + pesos(d.fiadoTotal || 0), 'Total abonado: ' + pesos(d.abonadoTotal || 0), '*Saldo: ' + pesos(d.debe || 0) + '*');
-    if (pendientesDe(e.cliente)) L.push('(Hay movimientos de hoy que todavía no se han pasado a la hoja.)');
-    return L.join('\n');
+    var debe = saldoLocal(e.cliente);
+    if (debe == null) debe = e.datos.debe || 0;
+    return mensajeSaldo(e.cliente, debe);
   }
   function enlaceWhatsApp(tel, texto) {
     var t = String(tel || '').replace(/\D/g, '');
@@ -1548,10 +1545,7 @@
       return /^[a-záéíóúñü]/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
     }).join(' ');
   }
-  function textoCobro(c, debe) {
-    return 'Hola ' + nombreParaMensaje(c.n) + ', le escribimos de Agropecuaria Usenda. Le recordamos que tiene un saldo pendiente de ' + pesos(debe) +
-      '. Puede pasar a abonar cuando le quede bien. Si ya pagó, no tenga en cuenta este mensaje. ¡Gracias!';
-  }
+  function textoCobro(c, debe) { return mensajeSaldo(c.n, debe); }
 
   function renderCobrar() {
     var l = paraCobrar();
