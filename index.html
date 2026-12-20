@@ -3031,7 +3031,7 @@
         return pal.every(function (w) { return n.indexOf(w) >= 0; });
       }).sort(function (a, b) { return a._n.localeCompare(b._n); });
       S.contLista = lista;
-      var MAX = 80;
+      var MAX = 600; /* antes 80: en Veterinarios (más de 160) no se podía contar del Garrabano en adelante */
       $('listaCont').innerHTML = !S.productos.length ? '<div class="vacio">' + (S.cargando ? 'Cargando productos…' : 'Todavía no hay productos cargados.') + '</div>'
         : !lista.length ? '<div class="vacio">No hay productos con "' + esc(S.contBusca) + '".</div>'
         : lista.slice(0, MAX).map(filaConteo).join('') + (lista.length > MAX ? '<div class="vacio">Y ' + (lista.length - MAX) + ' más. Escriba para buscar o escoja una categoría.</div>' : '');
