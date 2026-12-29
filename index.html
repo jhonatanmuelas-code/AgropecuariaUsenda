@@ -275,6 +275,33 @@
   .motivos button.si{border-color:var(--verde);background:var(--verde);color:#fff}
   .pin-in{width:100%;height:52px;border:1px solid var(--borde);border-radius:12px;background:#fff;font-family:var(--num);font-size:26px;letter-spacing:.3em;text-align:center}
   .pin-in:focus{outline:none;border-color:var(--verde)}
+  /* Qué hay que pedir */
+  .dosb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dosb .secundario{padding:0 6px;font-size:14px}
+  .dosb .si{border-color:var(--verde);color:var(--verde);font-weight:700}
+  .globo{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--malF);color:#fff;font-size:12px;line-height:22px;text-align:center}
+  .ped{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-top:1px solid #EEECE5}
+  .ped:first-child{border-top:0}
+  .ped-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .ped-top b{font-size:15px;font-weight:600;line-height:1.25}
+  .ped-top .tag{white-space:nowrap;flex-shrink:0}
+  .ped-pie{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .ped-d{font-size:13px;color:var(--suave);line-height:1.4}
+  .ped-d em{font-style:normal;font-weight:600;color:var(--pocoF)}
+  .ped .qty{gap:2px;flex-shrink:0}
+  .ped-n{display:flex;flex-direction:column;align-items:center;width:60px}
+  .ped-n input{width:56px;height:30px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;font-family:var(--num);font-size:19px;font-weight:700;text-align:center}
+  .ped-n input:focus{outline:none;border-color:var(--verde);background:#fff}
+  .ped-n small{font-size:11px;color:var(--suave)}
+  .ped.no b,.ped.no input{color:var(--suave)}
+  .ped-otros{padding:12px 14px;background:#fff;border:1px solid var(--borde2);border-radius:14px}
+  .ped-otros summary{min-height:32px;display:flex;align-items:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--medio)}
+  .ped-otros .ped{padding:12px 0}
+  .ped-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEECE5;font-size:14px;line-height:1.3}
+  .ped-fila small{display:block;font-size:12px;color:var(--suave)}
+  .ped-texto{width:100%;height:46vh;padding:12px 14px;border:1px solid var(--borde2);border-radius:12px;background:#fff;color:var(--tinta);font:14px/1.5 Inter,system-ui,sans-serif;resize:none}
+  .total small{display:block;font-size:12px;font-weight:400;color:var(--suave)}
+  #pedTotal{font-size:22px;white-space:nowrap}
   /* Contar inventario */
   .cont-fila{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-top:1px solid #EEECE5}
   .cont-fila:first-child{border-top:0}
@@ -382,7 +409,10 @@
       </div>
 
       <div id="avisoP" class="aviso" aria-live="polite"></div>
-      <button type="button" id="btnContar" class="secundario">Contar inventario</button>
+      <div class="dosb">
+        <button type="button" id="btnPedir" class="secundario si">Qué hay que pedir <span id="pedGlobo" class="globo" hidden></span></button>
+        <button type="button" id="btnContar" class="secundario">Contar inventario</button>
+      </div>
 
       <div class="caja buscar">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B645E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -453,6 +483,16 @@
       <div id="mesCuerpo" class="vista"></div>
     </section>
 
+    <!-- ===================== QUÉ HAY QUE PEDIR ===================== -->
+    <section id="vistaPedir" class="vista" hidden>
+      <div class="top">
+        <h1>Qué hay que pedir</h1>
+        <button type="button" class="link" id="pedVolver">Volver</button>
+      </div>
+      <div id="avisoQ" class="aviso" aria-live="polite"></div>
+      <div id="pedCuerpo" class="vista"></div>
+    </section>
+
     <!-- ===================== CONTAR INVENTARIO ===================== -->
     <section id="vistaConteo" class="vista" hidden>
       <div class="top">
@@ -492,6 +532,13 @@
       <div class="total"><span>Total a cobrar</span><strong id="total">$0</strong></div>
       <p id="error" class="error" role="alert" hidden></p>
       <button type="button" id="guardar" class="primario" disabled>Guardar venta</button>
+    </div>
+  </footer>
+
+  <footer class="pie" id="piePedir" hidden>
+    <div class="pie-caja">
+      <div class="total"><span><span id="pedCuenta"></span><small id="pedNota"></small></span><strong id="pedTotal"></strong></div>
+      <button type="button" id="btnCopiarPed" class="primario">Copiar lista</button>
     </div>
   </footer>
 
@@ -665,6 +712,22 @@
   </div>
 </div>
 
+<!-- Lista del pedido para pegar en WhatsApp -->
+<div id="hojaPedido" class="picker" hidden>
+  <div class="picker-caja" role="dialog" aria-modal="true" aria-labelledby="hpTit">
+    <div class="picker-top">
+      <h2 id="hpTit">Lista del pedido</h2>
+      <button type="button" id="hpCerrar" class="ico" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="suave" id="hpMsg" aria-live="polite"></p>
+    <label for="hpTexto" class="sr">Lista del pedido</label>
+    <textarea id="hpTexto" class="ped-texto" readonly></textarea>
+    <button type="button" id="hpCopiar" class="primario">Copiar otra vez</button>
+  </div>
+</div>
+
 <!-- PIN -->
 <div id="entrar" class="entrar" hidden>
   <form id="formEntrar" class="entrar-caja" role="dialog" aria-modal="true" aria-labelledby="entrarTit" novalidate>
@@ -723,6 +786,7 @@
     autPend: [], autIntento: 0, pidiendoAut: false,
     conteo: { items: {} }, contCat: '', contBusca: '', contLista: [], contClave: '', enviandoCont: false, contMsg: '',
     difs: null, difSel: {},
+    rot: null, rotHora: 0, rotIntento: 0, pidiendoRot: false, rotError: '', pedQ: {}, pedQHora: 0, pedAbierto: {}, pedLista: [],
     ultUnidad: {}, borrarArmado: null, resultados: []
   };
 
@@ -1136,7 +1200,7 @@
     $('navMes').hidden = !verMes();
     if (S.vista === 'mes' && !verMes()) S.vista = 'vender';
     if (S.vista === 'dif' && !S.encargado) S.vista = 'conteo';
-    var enNav = S.vista === 'conteo' || S.vista === 'dif' ? 'precios' : S.vista;
+    var enNav = S.vista === 'conteo' || S.vista === 'dif' || S.vista === 'pedir' ? 'precios' : S.vista;
     Array.prototype.forEach.call(document.querySelectorAll('[data-vista]'), function (b) {
       if (b.getAttribute('data-vista') === enNav) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
@@ -1149,14 +1213,17 @@
     $('vistaMes').hidden = S.vista !== 'mes';
     $('vistaConteo').hidden = S.vista !== 'conteo';
     $('vistaDif').hidden = S.vista !== 'dif';
+    $('vistaPedir').hidden = S.vista !== 'pedir';
+    if (S.vista !== 'pedir') $('piePedir').hidden = true;
     var av = avisoHTML();
-    ['avisoV', 'avisoC', 'avisoP', 'avisoK', 'avisoM', 'avisoN', 'avisoD'].forEach(function (id) { $(id).innerHTML = av; });
+    ['avisoV', 'avisoC', 'avisoP', 'avisoK', 'avisoM', 'avisoN', 'avisoD', 'avisoQ'].forEach(function (id) { $(id).innerHTML = av; });
     if (S.vista === 'vender') renderVender();
     else if (S.vista === 'precios') renderPrecios();
     else if (S.vista === 'caja') renderCaja();
     else if (S.vista === 'mes') renderMes();
     else if (S.vista === 'conteo') renderConteo();
     else if (S.vista === 'dif') renderDif();
+    else if (S.vista === 'pedir') renderPedir();
     else renderCartera();
     if (S.estado) renderEstado();
     if (S.vd) renderVentasDia();
@@ -1859,6 +1926,7 @@
   }
 
   function renderPrecios() {
+    pintarGlobo();
     // Categorías, de la que tiene más productos a la que tiene menos.
     var cuenta = {};
     S.productos.forEach(function (p) { var c = p.cat || 'Otros'; cuenta[c] = (cuenta[c] || 0) + 1; });
@@ -2983,6 +3051,184 @@
     }, function (e) { a.resolviendo = false; fallo(e); toast('Sin conexión. Intente otra vez.'); render(); });
   }
 
+  /* ---------- Qué hay que pedir ---------- */
+  var PED_GUARDA_MS = 2 * 24 * 60 * 60 * 1000; // los cambios a mano se olvidan a los 2 días
+  function guardarPedQ() { S.pedQHora = Date.now(); LS.set('appv_pedido', { t: S.pedQHora, q: S.pedQ }); }
+  function plural(u, n) {
+    u = String(u || 'Unidad').toLowerCase();
+    if (n === 1) return u;
+    if (/ón$/.test(u)) return u.replace(/ón$/, 'ones');
+    return /[aeiouáéó]$/.test(u) ? u + 's' : /s$/.test(u) ? u : u + 'es';
+  }
+  /** Cantidad en unidades completas con un decimal; si no llega a una completa, en sueltas. */
+  function cantPed(p, s) {
+    if (p.e > 1 && s < p.e) return cant(s) + ' ' + (/^(kg|ml|cc|lt|l|g)$/i.test(p.us) ? p.us.toLowerCase() : plural(p.us, s));
+    var c = Math.round(s / p.e * 10) / 10;
+    return cant(c) + ' ' + plural(p.uc, c);
+  }
+  function cargarRot() {
+    if (!S.vendedor || S.pidiendoRot) return;
+    S.pidiendoRot = true; S.rotIntento = Date.now();
+    if (S.vista === 'pedir') render();
+    llamar('appvRotacion', { pin: S.vendedor.pin }).then(function (r) {
+      S.pidiendoRot = false;
+      conecto();
+      if (r && r.ok) {
+        S.rot = r; S.rotHora = Date.now(); S.rotError = '';
+        LS.set('appv_rotacion', { t: S.rotHora, c: r });
+      } else if (r && r.auth) { cerrarSesion(r.msg); return; }
+      else S.rotError = r && r.msg === 'Acción no válida.'
+        ? 'Falta actualizar Apps Script: pegue el AppVender.gs nuevo y haga «Nueva versión».'
+        : (r && r.msg) || 'No se pudo calcular el pedido.';
+      render();
+    }, function (e) {
+      S.pidiendoRot = false; fallo(e);
+      S.rotError = S.rot ? 'Sin conexión con la hoja. Estas ventas son las de ' + ddmm(S.rot.hasta) + '.' : 'Sin conexión con la hoja. Intente cuando vuelva la señal.';
+      render();
+    });
+  }
+  function tocaRot() { return S.vendedor && Date.now() - S.rotHora > 30 * 60 * 1000 && Date.now() - S.rotIntento > 60000; }
+
+  /** Compara lo vendido con lo que hay. Devuelve los productos en cuatro grupos. */
+  function calcularPedido() {
+    var g = { ago: [], pron: [], pocas: [], quietos: [], todos: [] };
+    if (!S.rot) return g;
+    var alcance = S.rot.dias + S.rot.reserva;
+    S.rot.items.forEach(function (r) {
+      var p = S.porNombre[r.p];
+      var ex = p ? existencia(p, false) : null;
+      if (ex == null) return;
+      var hay = Math.max(ex, 0), x = { p: p, r: r, ex: ex, sug: 0, dias: null };
+      if (r.v > 0) {
+        // Agotado: se divide solo por los días hasta la última venta; después no se vendió porque no había.
+        var t = r.t;
+        if (ex <= 0 && r.d >= S.rot.minDias) t = Math.max(Math.min(t, 15), t - Math.round((isoADate(S.rot.hasta) - isoADate(r.u)) / 864e5));
+        var diaria = r.v / t;
+        x.dias = hay / diaria;
+        x.sug = Math.max(0, Math.ceil((diaria * alcance - hay) / p.e - 1e-9));
+        if (!x.sug) return;
+        x.g = r.d < S.rot.minDias ? 'pocas' : hay > 0 ? 'pron' : 'ago';
+      } else if (ex <= 0) x.g = 'quietos';
+      else return;
+      x.firme = x.g === 'ago' || x.g === 'pron';
+      var q = S.pedQ[p.n];
+      x.q = q != null ? q : x.firme ? x.sug : 0;
+      g[x.g].push(x); g.todos.push(x);
+    });
+    var porDias = function (a, b) { return a.dias - b.dias || b.r.d - a.r.d || a.p.n.localeCompare(b.p.n); };
+    g.ago.sort(function (a, b) { return b.r.d - a.r.d || a.p.n.localeCompare(b.p.n); });
+    g.pron.sort(porDias); g.pocas.sort(porDias);
+    g.quietos.sort(function (a, b) { return a.r.u < b.r.u ? 1 : a.r.u > b.r.u ? -1 : a.p.n.localeCompare(b.p.n); });
+    return g;
+  }
+  function pintarGlobo() {
+    var g = calcularPedido(), n = g.ago.length + g.pron.length;
+    $('pedGlobo').textContent = n;
+    $('pedGlobo').hidden = !n;
+  }
+  function filaPedido(x) {
+    var p = x.p, r = x.r, i = S.pedLista.push(p.n) - 1, tag, queda;
+    if (x.ex < 0) { tag = ['mal', 'Hoja en negativo']; queda = 'Cuéntelo antes de pedir'; }
+    else if (x.ex === 0) { tag = ['mal', 'Agotado']; queda = 'Última venta: ' + ddmm(r.u); }
+    else {
+      var d = Math.floor(x.dias + 1e-9);
+      tag = [d <= 3 ? 'mal' : 'poco', d === 0 ? 'Se acaba hoy' : 'Alcanza ' + d + (d === 1 ? ' día' : ' días')];
+      queda = 'Hay ' + cantPed(p, x.ex);
+    }
+    return '<div class="ped' + (x.q ? '' : ' no') + '"><div class="ped-top"><b>' + esc(p.n) + '</b><span class="tag ' + tag[0] + '">' + tag[1] + '</span></div>' +
+      '<div class="ped-pie"><span class="ped-d">' +
+      (r.v > 0 ? (r.t < S.rot.ventana ? 'En ' + r.t + ' días' : 'Al mes') + ' vende ' + esc(cantPed(p, r.v)) : 'Sin ventas este mes') + '<br>' + esc(r.u || x.ex ? queda : 'Sin ventas anotadas') +
+      (r.v > 0 && r.d >= S.rot.minDias && r.m / r.v > 0.5 ? '<br><em>Una sola venta fue el ' + Math.round(r.m / r.v * 100) + '%</em>' : '') +
+      (x.firme && x.q !== x.sug ? '<br><em>Sugerido: ' + x.sug + '</em>' : '') + '</span>' +
+      '<span class="qty"><button type="button" class="ico" data-pm="' + i + '" aria-label="Quitar uno de ' + esc(p.n) + '"' + (x.q ? '' : ' disabled') + '>' + ICO_MENOS + '</button>' +
+      '<span class="ped-n"><input inputmode="numeric" autocomplete="off" data-pn="' + i + '" value="' + x.q + '" aria-label="Cantidad de ' + esc(p.n) + '"><small>' + esc(x.q ? plural(p.uc, x.q) : 'No pedir') + '</small></span>' +
+      '<button type="button" class="ico" data-pp="' + i + '" aria-label="Agregar uno de ' + esc(p.n) + '">' + ICO_MAS + '</button></span></div></div>';
+  }
+  function grupoOtros(clave, titulo, nota, lista) {
+    if (!lista.length) return '';
+    return '<details class="ped-otros" data-ped-det="' + clave + '"' + (S.pedAbierto[clave] ? ' open' : '') + '><summary>' + titulo + ' · ' + lista.length + '</summary>' +
+      '<p class="suave" style="padding-bottom:8px">' + nota + '</p>' +
+      lista.map(function (x) {
+        if (x.q) return filaPedido(x);
+        var i = S.pedLista.push(x.p.n) - 1;
+        var det = x.r.v > 0 ? 'Vendió ' + cantPed(x.p, x.r.v) + ' · ' + (x.ex > 0 ? 'hay ' + cantPed(x.p, x.ex) : x.ex < 0 ? 'hoja en negativo' : 'agotado')
+          : x.r.u ? 'Última venta: ' + ddmm(x.r.u) : 'Sin ventas anotadas';
+        return '<div class="ped-fila"><span>' + esc(x.p.n) + '<small>' + esc(det) + '</small></span>' +
+          '<button type="button" class="btn-abonar" data-pa="' + i + '" data-q="' + (x.sug || 1) + '" aria-label="Agregar ' + esc(x.p.n) + ' al pedido">Agregar</button></div>';
+      }).join('') + '</details>';
+  }
+  function renderPedir() {
+    var act = document.activeElement;
+    if (act && act.hasAttribute && act.hasAttribute('data-pn')) return; // no borrar lo que se está escribiendo
+    pintarPedir();
+  }
+  function pintarPedir() {
+    var h = [], g = calcularPedido();
+    S.pedLista = [];
+    if (S.rotError) h.push('<div class="av poco"><span>' + esc(S.rotError) + '</span><span class="av-btns"><button type="button" class="mini" data-ped-otra="1">Reintentar</button></span></div>');
+    if (!S.rot || !S.productos.length) {
+      if (!S.rotError) h.push('<div class="vacio">Calculando con las ventas del último mes…</div>');
+      $('pedCuerpo').innerHTML = h.join('');
+      $('piePedir').hidden = true;
+      return;
+    }
+    h.push('<p class="suave">Según lo vendido del ' + ddmm(S.rot.desde) + ' al ' + ddmm(S.rot.hasta) + '. Las cantidades alcanzan para ' + S.rot.dias + ' días, más ' + S.rot.reserva + ' de reserva.</p>');
+    if (g.ago.length) h.push('<h3>Agotados · ' + g.ago.length + '</h3><div class="lista-cart">' + g.ago.map(filaPedido).join('') + '</div>');
+    if (g.pron.length) h.push('<h3>Se acaban en menos de ' + (S.rot.dias + S.rot.reserva) + ' días · ' + g.pron.length + '</h3><div class="lista-cart">' + g.pron.map(filaPedido).join('') + '</div>');
+    if (!g.ago.length && !g.pron.length) h.push('<div class="vacio">Nada urgente: lo que más se vende alcanza hasta el próximo pedido.</div>');
+    h.push(grupoOtros('pocas', 'Pocas ventas: decida usted', 'Se vendieron en 1 o 2 días del mes. Con tan pocas ventas el cálculo no es confiable.', g.pocas));
+    h.push(grupoOtros('quietos', 'Agotados sin ventas este mes', 'Puede ser que nadie los pida, o que no se vendieron porque no había.', g.quietos));
+    if (Object.keys(S.pedQ).length) h.push('<button type="button" class="link" data-ped-borrar="1">Volver a las cantidades sugeridas</button>');
+    $('pedCuerpo').innerHTML = h.join('');
+
+    var el = g.todos.filter(function (x) { return x.q > 0; }), t = 0, sin = 0;
+    el.forEach(function (x) { if (x.r.cc) t += x.q * x.r.cc; else sin++; });
+    $('piePedir').hidden = false;
+    $('pedCuenta').textContent = el.length + (el.length === 1 ? ' producto' : ' productos');
+    $('pedTotal').textContent = verMes() && t ? pesos(t) : '';
+    $('pedNota').textContent = verMes() && t ? 'Costo aproximado' + (sin ? ' · ' + sin + ' sin costo' : '') : '';
+    $('btnCopiarPed').disabled = !el.length;
+  }
+  function cambiarPed(i, q) {
+    var n = S.pedLista[i];
+    if (n == null) return;
+    S.pedQ[n] = Math.max(0, Math.min(999, q));
+    guardarPedQ();
+    pintarPedir();
+  }
+  function cantidadPed(i) {
+    var x = calcularPedido().todos.filter(function (y) { return y.p.n === S.pedLista[i]; })[0];
+    return x ? x.q : 0;
+  }
+  /** Texto para WhatsApp, separado por el último proveedor de cada producto. */
+  function textoPedido() {
+    var prov = {}, orden = [];
+    calcularPedido().todos.forEach(function (x) {
+      if (!x.q) return;
+      var k = x.r.prov || 'Sin proveedor';
+      if (!prov[k]) { prov[k] = []; orden.push(k); }
+      prov[k].push('• ' + x.q + ' ' + plural(x.p.uc, x.q) + ' – ' + x.p.n.trim());
+    });
+    orden.sort(function (a, b) { return (a === 'Sin proveedor') - (b === 'Sin proveedor') || prov[b].length - prov[a].length || a.localeCompare(b); });
+    return '*PEDIDO ' + ddmmaaaa(hoyISO()) + '*\n' + orden.map(function (k) { return '\n*' + k + '*\n' + prov[k].join('\n') + '\n'; }).join('');
+  }
+  function copiarPedido() {
+    var t = textoPedido(), caja = $('hpTexto');
+    caja.value = t;
+    $('hojaPedido').hidden = false;
+    caja.scrollTop = 0;
+    var listo = function (si) {
+      $('hpMsg').textContent = si ? 'Lista copiada. Ábrala en WhatsApp y péguela.' : 'No se pudo copiar sola. Mantenga presionado el texto, escoja Seleccionar todo y Copiar.';
+    };
+    var aMano = function () {
+      var ok = false;
+      try { caja.focus(); caja.setSelectionRange(0, t.length); ok = document.execCommand('copy'); } catch (e) {}
+      listo(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { listo(true); }, aMano);
+    else aMano();
+  }
+
   /* ---------- Contar inventario ---------- */
   var ETQ_MOTIVO = { 'Conteo físico': 'Sin explicar' };
   function guardarConteo() { LS.set('appv_conteo', S.conteo); }
@@ -3235,6 +3481,8 @@
       if (Date.now() - S.catalogoHora > 60 * 1000) cargarCatalogo();
     }
     if (vista === 'dif') cargarDifs();
+    if ((vista === 'precios' || vista === 'pedir') && tocaRot()) cargarRot();
+    if (vista === 'pedir' && Date.now() - S.catalogoHora > 60 * 1000) cargarCatalogo();
   }
 
   /* ---------- Eventos ---------- */
@@ -3361,7 +3609,7 @@
     guardarLocal();
     render();
   }
-  ['avisoV', 'avisoC', 'avisoP', 'avisoK', 'avisoM', 'avisoN', 'avisoD'].forEach(function (id) { $(id).addEventListener('click', clickAviso); });
+  ['avisoV', 'avisoC', 'avisoP', 'avisoK', 'avisoM', 'avisoN', 'avisoD', 'avisoQ'].forEach(function (id) { $(id).addEventListener('click', clickAviso); });
 
   // Precios
   $('buscarPrecio').addEventListener('input', function () { S.precioBusca = this.value; render(); });
@@ -3380,6 +3628,39 @@
     agregar(p.n);
     toast('Agregado a la venta: ' + p.n);
   });
+
+  // Qué hay que pedir
+  $('btnPedir').addEventListener('click', function () { irA('pedir'); });
+  $('pedVolver').addEventListener('click', function () { irA('precios'); });
+  $('pedCuerpo').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), a;
+    if (!b) return;
+    if (b.hasAttribute('data-pm')) { a = 'data-pm'; }
+    else if (b.hasAttribute('data-pp')) { a = 'data-pp'; }
+    if (a) {
+      var i = b.getAttribute(a), n = S.pedLista[+i];
+      cambiarPed(+i, cantidadPed(+i) + (a === 'data-pp' ? 1 : -1));
+      var k = S.pedLista.indexOf(n), otro = k >= 0 && $('pedCuerpo').querySelector('[' + a + '="' + k + '"]');
+      if (otro) otro.focus({ preventScroll: true });
+    } else if (b.hasAttribute('data-pa')) cambiarPed(+b.getAttribute('data-pa'), +b.getAttribute('data-q'));
+    else if (b.hasAttribute('data-ped-otra')) { S.rotError = ''; cargarRot(); }
+    else if (b.hasAttribute('data-ped-borrar')) { S.pedQ = {}; guardarPedQ(); pintarPedir(); }
+  });
+  $('pedCuerpo').addEventListener('focusin', function (e) { if (e.target.hasAttribute('data-pn')) e.target.select(); });
+  $('pedCuerpo').addEventListener('change', function (e) {
+    if (!e.target.hasAttribute('data-pn')) return;
+    var v = parseInt(e.target.value.replace(/[^\d]/g, ''), 10), i = +e.target.getAttribute('data-pn');
+    cambiarPed(i, isFinite(v) ? v : cantidadPed(i));
+  });
+  $('pedCuerpo').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.hasAttribute('data-pn')) e.target.blur(); });
+  $('pedCuerpo').addEventListener('toggle', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-ped-det');
+    if (k) S.pedAbierto[k] = e.target.open;
+  }, true);
+  $('btnCopiarPed').addEventListener('click', copiarPedido);
+  $('hpCopiar').addEventListener('click', copiarPedido);
+  $('hpCerrar').addEventListener('click', function () { $('hojaPedido').hidden = true; });
+  $('hojaPedido').addEventListener('click', function (e) { if (e.target === $('hojaPedido')) $('hojaPedido').hidden = true; });
 
   // Contar inventario
   $('btnContar').addEventListener('click', function () { irA('conteo'); });
@@ -3690,6 +3971,7 @@
     if (S.pidiendoCat && Date.now() - S.catalogoIntento > COLGADO_MS) S.pidiendoCat = false;
     if (S.pidiendoCart && Date.now() - S.carteraIntento > COLGADO_MS) { S.pidiendoCart = false; S.carteraFallo = true; render(); }
     if (S.pidiendoCaja && Date.now() - S.cajaIntento > COLGADO_MS) { S.pidiendoCaja = false; S.cajaFallo = true; render(); }
+    if (S.pidiendoRot && Date.now() - S.rotIntento > COLGADO_MS) { S.pidiendoRot = false; S.rotError = 'La hoja no respondió.'; render(); }
     if (S.pidiendoMes && Date.now() - S.mesIntento > 2 * COLGADO_MS) { S.pidiendoMes = false; S.mesFallo = true; render(); }
     enviarCola();
     if (document.visibilityState === 'visible') {
@@ -3729,6 +4011,10 @@
   S.pedAut = fiadoGuardado.ped || null;
   var conteoGuardado = S.vendedor && LS.get('appv_conteo');
   if (conteoGuardado && conteoGuardado.items) S.conteo = conteoGuardado;
+  var rotGuardada = S.vendedor && LS.get('appv_rotacion');
+  if (rotGuardada && rotGuardada.c) { S.rot = rotGuardada.c; S.rotHora = rotGuardada.t || 0; }
+  var pedGuardado = LS.get('appv_pedido');
+  if (pedGuardado && pedGuardado.q && Date.now() - pedGuardado.t < PED_GUARDA_MS) { S.pedQ = pedGuardado.q; S.pedQHora = pedGuardado.t; }
   if (!S.cliente) S.cliente = 'Varios';
   render();
   if (S.vendedor) cargarCatalogo();
